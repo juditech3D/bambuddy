@@ -89,6 +89,7 @@ from backend.app.api.routes import (
     spoolman_inventory,
     support,
     system,
+    tigertag,
     updates,
     user_notifications,
     users,
@@ -13451,6 +13452,7 @@ app.include_router(bulk.router, prefix=app_settings.api_prefix)
 app.include_router(github_backup.router, prefix=app_settings.api_prefix)
 app.include_router(local_backup.router, prefix=app_settings.api_prefix)
 app.include_router(obico.router, prefix=app_settings.api_prefix)
+app.include_router(tigertag.router, prefix=app_settings.api_prefix)
 app.include_router(octoeverywhere.router, prefix=app_settings.api_prefix)
 app.include_router(metrics.router, prefix=app_settings.api_prefix)
 app.include_router(virtual_printers.router, prefix=app_settings.api_prefix)

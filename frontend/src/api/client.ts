@@ -3682,6 +3682,30 @@ export interface ObicoDetectionEvent {
   detections: number;
 }
 
+export interface TigerStudioStatus {
+  connected: boolean;
+  email: string | null;
+}
+
+export interface TigerStudioPrinter {
+  device_id: string;
+  name: string;
+  serial_number: string | null;
+  ip_address: string | null;
+  model: string | null;
+  has_access_code: boolean;
+  already_added: boolean;
+  importable: boolean;
+}
+
+export interface TigerStudioImportResult {
+  device_id: string;
+  name: string;
+  status: 'added' | 'exists' | 'failed' | 'not_found';
+  printer_id: number | null;
+  error: string | null;
+}
+
 export interface ObicoStatus {
   is_running: boolean;
   last_error: string | null;
@@ -8564,6 +8588,28 @@ export const api = {
 
   deleteLocalBackup: (filename: string) =>
     request<{ success: boolean; message: string }>(`/local-backup/backups/${encodeURIComponent(filename)}`, { method: 'DELETE' }),
+
+  // Tiger Studio (TigerTag) account and printer import
+  getTigerStudioStatus: () =>
+    request<TigerStudioStatus>('/tigertag/status'),
+
+  loginTigerStudio: (email: string, password: string) =>
+    request<TigerStudioStatus>('/tigertag/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    }),
+
+  logoutTigerStudio: () =>
+    request<TigerStudioStatus>('/tigertag/logout', { method: 'POST' }),
+
+  getTigerStudioPrinters: () =>
+    request<TigerStudioPrinter[]>('/tigertag/printers'),
+
+  importTigerStudioPrinters: (deviceIds: string[]) =>
+    request<TigerStudioImportResult[]>('/tigertag/printers/import', {
+      method: 'POST',
+      body: JSON.stringify({ device_ids: deviceIds }),
+    }),
 
   // Obico AI failure detection
   getObicoStatus: () =>

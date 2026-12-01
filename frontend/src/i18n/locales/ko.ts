@@ -8336,5 +8336,28 @@ export default {
         fail: '이 가상 프린터의 TLS 인증서가 없습니다. Bambuddy 데이터 디렉터리가 쓰기 가능한지 확인하세요.'
       }
     }
-  }
+  },
+  tigerStudio: {
+    title: "Tiger Studio 연동",
+    description: "TigerTag 계정을 연결하면 Tiger Studio에 이미 설정한 프린터를 가져올 수 있습니다.",
+    email: "TigerTag 계정 이메일",
+    password: "비밀번호",
+    connect: "연결",
+    passwordHelp: "TigerTag 계정의 이메일과 비밀번호를 사용하세요. 로그인 토큰만 저장되며 비밀번호는 저장되지 않습니다. Google로 만든 계정은 먼저 비밀번호를 설정해야 합니다(Tiger Studio의 비밀번호 찾기).",
+    connected: "{{email}}(으)로 Tiger Studio에 연결됨",
+    connectedAs: "{{email}}(으)로 연결됨",
+    disconnect: "연결 해제",
+    notConnected: "연결된 Tiger Studio 계정이 없습니다.",
+    importPrinters: "프린터 가져오기",
+    noPrinters: "이 Tiger Studio 계정에 Bambu Lab 프린터가 없습니다.",
+    alreadyAdded: "이미 Bambuddy에 있음",
+    noAccessCode: "Tiger Studio에 액세스 코드 없음",
+    importSelected: "선택 항목 가져오기 ({{count}})",
+    importDone: "추가된 프린터: {{count}}",
+    resultAdded: "추가됨",
+    resultExists: "이미 Bambuddy에 있음",
+    resultNotFound: "더 이상 Tiger Studio에 없음",
+    resultFailed: "추가되지 않음:",
+    importHelp: "각 프린터는 연결 테스트 후 Tiger Studio에 저장된 IP 주소, 일련번호, 액세스 코드로 추가됩니다. 프린터는 LAN 모드에서 개발자 모드가 켜져 있어야 합니다.",
+  },
 };
